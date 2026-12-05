@@ -1,0 +1,17 @@
+/* Viro CMS: light brand touches on top of Filament */
+:root { --viro-brown: #4E3224; --viro-paper: #FFFBF3; --viro-cream: #F5EDE1; --viro-rattan: #B98A58; }
+.fi-body { background: var(--viro-paper); }
+.dark .fi-body { background: #1b120d; }
+.fi-sidebar { background: #fff; border-right: 1px solid rgba(78, 50, 36, .08); }
+.dark .fi-sidebar { background: #24170f; }
+.fi-sidebar-header { background: transparent; box-shadow: none !important; }
+.fi-sidebar-group-label { letter-spacing: .14em; text-transform: uppercase; font-size: .68rem; color: #8C5E2E; }
+.fi-sidebar-item-active > a { background: var(--viro-cream) !important; }
+.dark .fi-sidebar-item-active > a { background: rgba(185, 138, 88, .16) !important; }
+.fi-topbar nav { background: rgba(255, 251, 243, .9); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(78, 50, 36, .08); }
+.dark .fi-topbar nav { background: rgba(27, 18, 13, .9); }
+.fi-section { border-radius: 14px; }
+.fi-header-heading { letter-spacing: -.02em; }
+.fi-simple-layout { background: #4E3224 url('/brand/viro-weave-rattan-on-brown.svg') right center / 900px no-repeat; }
+.fi-simple-main { border-radius: 18px; box-shadow: 0 30px 60px rgba(0, 0, 0, .25); }
+.fi-fo-builder-block-picker .fi-dropdown-list-item { font-size: .85rem; }

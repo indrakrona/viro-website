@@ -1,0 +1,96 @@
+# Viro company profile on the Hostinger VPS (Docker Manager + the existing Traefik project).
+# Staging: https://viro-staging.31-97-67-61.sslip.io  (search engines discouraged in CMS settings)
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+x-app-env: &app-env
+  APP_NAME: Viro
+  APP_ENV: ${APP_ENV:-production}
+  APP_DEBUG: "false"
+  APP_KEY: ${APP_KEY}
+  APP_URL: https://${DOMAIN}
+  APP_TIMEZONE: Asia/Jakarta
+  APP_LOCALE: en
+  APP_FALLBACK_LOCALE: en
+  LOG_CHANNEL: stderr
+  LOG_LEVEL: warning
+  DB_CONNECTION: mysql
+  DB_HOST: db
+  DB_PORT: "3306"
+  DB_DATABASE: viro
+  DB_USERNAME: viro
+  DB_PASSWORD: ${DB_PASSWORD}
+  SESSION_DRIVER: database
+  SESSION_SECURE_COOKIE: "true"
+  CACHE_STORE: database
+  QUEUE_CONNECTION: sync
+  FILESYSTEM_DISK: public
+  MEDIA_DISK: public
+  MAIL_MAILER: ${MAIL_MAILER:-log}
+  ADMIN_EMAIL: ${ADMIN_EMAIL}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+  TZ: Asia/Jakarta
+
+services:
+  web:
+    logging: *logging
+    image: ghcr.io/indrakrona/viro-web:${IMAGE_TAG:-main}
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      <<: *app-env
+      VIRO_ROLE: web
+    volumes:
+      - media:/var/www/html/storage/app/public
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.viro.rule: Host(`${DOMAIN}`)
+      traefik.http.routers.viro.entrypoints: websecure
+      traefik.http.routers.viro.tls.certresolver: letsencrypt
+      traefik.http.routers.viro.service: viro
+      traefik.http.services.viro.loadbalancer.server.port: "8080"
+
+  db:
+    logging: *logging
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: viro
+      MARIADB_USER: viro
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: Asia/Jakarta
+    command: ["--innodb-buffer-pool-size=128M", "--max-connections=40", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backup:
+    logging: *logging
+    image: mariadb:11.4
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      MYSQL_PWD: ${DB_PASSWORD}
+      TZ: Asia/Jakarta
+    volumes:
+      - ./backups:/backups
+      - media:/media:ro
+    entrypoint: >
+      sh -c "sleep 120; while true; do
+               mariadb-dump -h db -u viro --single-transaction viro | gzip > /backups/viro-$$(date +%F).sql.gz;
+               tar -czf /backups/media-$$(date +%F).tgz -C / media;
+               find /backups -name 'viro-*.sql.gz' -mtime +14 -delete;
+               find /backups -name 'media-*.tgz' -mtime +3 -delete;
+               sleep 86400; done"
+
+volumes:
+  db-data:
+  media:
