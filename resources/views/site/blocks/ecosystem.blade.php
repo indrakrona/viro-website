@@ -3,7 +3,7 @@
     $bgs = ['virobuild' => ['#753626', 1], 'virofab' => ['#4A2E1F', 1], 'viroliving' => ['#EEF0DE', 0], 'experience' => ['#1A1A1A', 1]];
     $fallbackImg = ['virobuild' => 'intercontinental-aerial', 'virofab' => 'salone-2026-furniture', 'viroliving' => 'noema-swing', 'experience' => 'pavilion-opening-ikat'];
 @endphp
-<section class="eco" aria-label="{{ __('site.ecosystem') }}">
+<section class="eco" id="ecosystem" aria-label="{{ __('site.ecosystem') }}">
     <div class="eco__pin">
         <div class="eco__bg"></div>
         <div class="wrap eco__stage">
