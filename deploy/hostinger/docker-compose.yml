@@ -35,7 +35,12 @@ x-app-env: &app-env
 services:
   web:
     logging: *logging
-    image: ghcr.io/indrakrona/viro-web:${IMAGE_TAG:-main}
+    # Built on the VPS straight from the public GitHub repo (no registry login needed).
+    # To use the CI image instead: remove `build:` and set image to ghcr.io/indrakrona/viro-web:main.
+    image: viro-web:${IMAGE_TAG:-main}
+    build:
+      context: https://github.com/indrakrona/viro-website.git#${GIT_REF:-main}
+    pull_policy: build
     restart: unless-stopped
     depends_on:
       db: { condition: service_healthy }
