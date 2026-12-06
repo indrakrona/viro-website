@@ -1,0 +1,9 @@
+# One-shot builder: builds the Viro staging image on the VPS from the public GitHub repo.
+# Re-run this project (Docker Manager → viro-builder → Update), then update viro-staging, to deploy new code.
+services:
+  build:
+    image: docker:27-cli
+    restart: "no"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    entrypoint: ["sh", "-c", "docker build -t viro-web:main https://github.com/indrakrona/viro-website.git#main && echo VIRO-BUILD-OK || echo VIRO-BUILD-FAILED"]
