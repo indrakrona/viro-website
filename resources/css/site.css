@@ -378,6 +378,17 @@ html.no-preload .preloader { display: none; }
 .hcard--end:hover { background: rgba(245,237,225,.06); }
 .hscroll__progress { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 40px; height: 1px; background: rgba(245,237,225,.15); }
 .hscroll__progress b { position: absolute; inset: 0; background: var(--viro-honey); transform-origin: left; transform: scaleX(0); }
+/* Desktop: the pinned section is exactly one screen tall; card size follows the screen height */
+@media (min-width: 761px) {
+  .hscroll { height: 100vh; height: 100svh; display: flex; flex-direction: column; }
+  .hscroll__head { flex: 0 0 auto; padding-top: clamp(84px, 11svh, 130px); }
+  .hscroll__head .h2 { margin-top: .6rem !important; }
+  .hscroll__track { flex: 1 1 auto; min-height: 0; align-items: center; padding: clamp(16px, 3svh, 40px) var(--gutter) clamp(64px, 9svh, 96px); }
+  .hcard { width: auto; }
+  .hcard:nth-child(3n+2) { margin-top: 0; transform: translateY(2svh); }
+  .hcard__img, .hcard:nth-child(2n) .hcard__img, .hcard--end { height: clamp(200px, calc(100svh - 480px), 640px); width: auto; }
+  .hcard__meta { width: 0; min-width: 100%; }
+}
 @media (max-width: 760px) {
   .hscroll__track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 60px; }
   .hcard { scroll-snap-align: start; width: 78vw; }
