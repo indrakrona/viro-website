@@ -46,6 +46,7 @@ services:
     environment:
       <<: *app-env
       VIRO_ROLE: web
+      DEPLOY_REV: ${DEPLOY_REV:-0}  # change (e.g. to the commit id) to recreate the container after a new build
     volumes:
       - media:/var/www/html/storage/app/public
     labels:
