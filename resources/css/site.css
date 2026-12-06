@@ -614,7 +614,7 @@ html.no-preload .preloader { display: none; }
 .site-footer .weave { left: 0; right: 0; top: 0; height: 110px; }
 .site-footer { padding-top: 110px; }
 .footer__top { position: relative; z-index: 2; display: grid; grid-template-columns: 5fr 7fr; gap: 4vw; padding-block: clamp(80px, 10vw, 140px) 60px; }
-.footer__big { font-size: var(--fs-h1); line-height: .92; letter-spacing: -.045em; font-weight: 600; }
+.footer__big { font-size: clamp(2rem, 1.4rem + 2vw, 3.4rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; }
 .footer__big .acc { color: var(--viro-honey); }
 .footer__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; font-size: var(--fs-sm); }
 .footer__cols h4 { font-size: var(--fs-xs); letter-spacing: .2em; text-transform: uppercase; color: var(--viro-honey); margin-bottom: 1.2rem; font-family: var(--font-sans); font-weight: 600; }
