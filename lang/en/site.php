@@ -68,6 +68,10 @@ return [
     'watch_film' => 'Watch the film',
     'sound' => 'Sound',
     'drag' => 'Drag',
+    'shop_online' => 'Shop at viroliving.com',
+    'visit_showroom' => 'Visit the showroom',
+    'also_on' => 'Also on',
+    'available_at' => 'Available at',
     'form' => [
         'title' => 'Tell us about your project',
         'type' => 'I’d like to',

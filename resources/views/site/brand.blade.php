@@ -23,6 +23,12 @@
         <img class="brand-hero__logo" src="{{ $logoRev }}" alt="{{ $brand->name }}" data-hero-fade>
         <h1 class="h1" data-split>{!! acc($brand->tagline ?: $brand->name) !!}</h1>
         @if ($brand->role_line)<p class="brand-hero__role" data-hero-fade>{{ $brand->role_line }}</p>@endif
+        @if ($brand->cta_label)
+        <p data-hero-fade style="margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap">
+            <a class="btn btn--light" href="{{ href($brand->cta_url) }}" @if(str_starts_with((string) $brand->cta_url, 'http')) target="_blank" rel="noopener" @endif>{{ $brand->cta_label }} @include('partials.icon', ['name' => str_starts_with((string) $brand->cta_url, 'http') ? 'arrow-ul' : 'arrow'])</a>
+            @if ($brand->cta2_label)<a class="btn btn--ghost" href="{{ href($brand->cta2_url) }}">{{ $brand->cta2_label }}</a>@endif
+        </p>
+        @endif
     </div>
     <div class="brand-hero__bar">
         <div class="wrap">
@@ -62,11 +68,30 @@
 <section class="section section--cream">
     <div class="wrap">
         <div class="grid-12" style="margin-bottom:clamp(40px,5vw,72px)">
-            <div style="grid-column:span 6"><p class="eyebrow">{{ $locale === 'id' ? 'Material' : 'Materials' }}</p><h2 class="h2" style="margin-top:1rem;color:var(--deep)" data-split>{!! $locale === 'id' ? 'Dirancang untuk <em class="acc">tropis.</em>' : 'Engineered for the <em class="acc">tropics.</em>' !!}</h2></div>
+            <div style="grid-column:span 6"><p class="eyebrow">{{ $locale === 'id' ? 'Material' : 'Materials' }}</p><h2 class="h2" style="margin-top:1rem;color:var(--deep)" data-split>{!! $brand->products_heading ? acc($brand->products_heading) : ($locale === 'id' ? 'Dirancang untuk <em class="acc">tropis.</em>' : 'Engineered for the <em class="acc">tropics.</em>') !!}</h2></div>
+            @if ($brand->shop_url)
+            <div style="grid-column:8/span 5;align-self:end;display:flex;flex-direction:column;gap:1rem;align-items:flex-start">
+                <a class="btn" href="{{ $brand->shop_url }}" target="_blank" rel="noopener">{{ $brand->cta_label ?: __('site.shop_online') }} @include('partials.icon', ['name' => 'arrow-ul'])</a>
+                @if (! empty($brand->social))<p class="small muted" style="margin:0">{{ __('site.also_on') }} @foreach ($brand->social as $s)@if(! empty($s['url']))<a href="{{ $s['url'] }}" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:.2em">{{ $s['label'] ?? '' }}</a>@if(! $loop->last) · @endif @endif @endforeach</p>@endif
+            </div>
+            @endif
         </div>
         <div class="cards" style="--cols: 3" data-stagger>
             @foreach ($brand->products as $p)@include('partials.product-card', ['p' => $p])@endforeach
         </div>
+    </div>
+</section>
+@endif
+
+@if (($gal = $brand->getMedia('gallery'))->isNotEmpty())
+<section class="section section--tight">
+    <div class="wrap">
+        <div class="masonry">
+            @foreach ($gal as $m)
+                <figure data-reveal><a href="{{ $m->hasGeneratedConversion('hero') ? $m->getUrl('hero') : $m->getUrl() }}" data-lightbox="brand" data-cursor="+"><img src="{{ $m->hasGeneratedConversion('card') ? $m->getUrl('card') : $m->getUrl() }}" alt="{{ tr($m->getCustomProperty('alt')) ?: $brand->name }}" loading="lazy"></a></figure>
+            @endforeach
+        </div>
+        @if ($brand->shop_url)<p style="margin-top:2rem;text-align:center"><a class="link-arrow" href="{{ $brand->shop_url }}" target="_blank" rel="noopener">{{ __('site.shop_online') }} @include('partials.icon', ['name' => 'arrow-ul'])</a></p>@endif
     </div>
 </section>
 @endif
@@ -132,9 +157,9 @@
 
 @include('site.blocks.cta', ['d' => [
     'eyebrow' => $brand->name,
-    'heading' => $locale === 'id' ? 'Mari wujudkan *bersama.*' : 'Let’s build it *together.*',
-    'text' => $locale === 'id' ? 'Ceritakan proyek Anda, atau minta sampel material untuk studio Anda.' : 'Tell us about your project, or request material samples for your studio.',
-    'primary_label' => __('site.start_project'), 'primary_url' => 'contact?type=project',
-    'secondary_label' => __('site.request_sample'), 'secondary_url' => 'contact?type=sample',
+    'heading' => $brand->cta_heading ?: ($locale === 'id' ? 'Mari wujudkan *bersama.*' : 'Let’s build it *together.*'),
+    'text' => $brand->cta_text ?: ($locale === 'id' ? 'Ceritakan proyek Anda, atau minta sampel material untuk studio Anda.' : 'Tell us about your project, or request material samples for your studio.'),
+    'primary_label' => $brand->cta_label ?: __('site.start_project'), 'primary_url' => $brand->cta_url ?: 'contact?type=project',
+    'secondary_label' => $brand->cta_label ? $brand->cta2_label : __('site.request_sample'), 'secondary_url' => $brand->cta_label ? $brand->cta2_url : 'contact?type=sample',
 ], 'i' => 'cta'])
 @endsection

@@ -133,7 +133,7 @@ em.acc, .acc { font-family: var(--font-serif); font-style: italic; font-weight: 
   --b: var(--viro-brown); --f: var(--viro-cream);
   position: relative; display: inline-flex; align-items: center; gap: .9em; padding: 1.05em 1.6em;
   background: var(--b); color: var(--f); font-size: var(--fs-sm); font-weight: 600; letter-spacing: .02em;
-  border-radius: 999px; overflow: hidden; isolation: isolate; transition: color .5s var(--ease);
+  border-radius: 999px; overflow: hidden; isolation: isolate; transition: color .5s var(--ease); white-space: nowrap;
 }
 .btn::before { content: ''; position: absolute; inset: 0; background: var(--accent-on-dark); transform: translateY(101%); border-radius: inherit; transition: transform .6s var(--ease); z-index: -1; }
 .btn:hover::before { transform: translateY(0); }

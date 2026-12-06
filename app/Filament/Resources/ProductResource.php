@@ -56,6 +56,7 @@ class ProductResource extends Resource
                     Forms\Components\Select::make('brand_id')->relationship('brand', 'name')->required()->preload(),
                     Forms\Components\Select::make('product_category_id')->relationship('category', 'name')->preload()->createOptionForm([Forms\Components\TextInput::make('name')->required(), Forms\Components\TextInput::make('slug')->required()]),
                     Forms\Components\TextInput::make('sku'),
+                    Forms\Components\TextInput::make('shop_url')->label('Buy online URL')->url()->helperText('If set, the product page shows “Shop” instead of “Request a sample”.'),
                     Forms\Components\Repeater::make('finishes')->schema([Forms\Components\TextInput::make('name'), Forms\Components\ColorPicker::make('hex')])->columns(2)->collapsed()->itemLabel(fn ($state) => $state['name'] ?? null),
                     Forms\Components\Toggle::make('is_featured'),
                     Forms\Components\Toggle::make('is_active')->default(true),

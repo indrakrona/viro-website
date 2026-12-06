@@ -68,6 +68,10 @@ return [
     'watch_film' => 'Tonton filmnya',
     'sound' => 'Suara',
     'drag' => 'Geser',
+    'shop_online' => 'Belanja di viroliving.com',
+    'visit_showroom' => 'Kunjungi showroom',
+    'also_on' => 'Juga di',
+    'available_at' => 'Tersedia di',
     'form' => [
         'title' => 'Ceritakan proyek Anda',
         'type' => 'Saya ingin',

@@ -16,7 +16,7 @@ class Brand extends Model implements HasMedia
 
     protected $guarded = [];
 
-    public array $translatable = ['tagline', 'role_line', 'intro', 'body', 'summary', 'audience', 'blocks', 'facts', 'pillars'];
+    public array $translatable = ['tagline', 'role_line', 'intro', 'body', 'summary', 'audience', 'blocks', 'facts', 'pillars', 'cta_heading', 'cta_text', 'cta_label', 'cta2_label', 'products_heading'];
 
     protected function casts(): array
     {

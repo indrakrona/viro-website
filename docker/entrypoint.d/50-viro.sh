@@ -18,6 +18,9 @@ if [ -n "${ADMIN_EMAIL}" ] && [ -n "${ADMIN_PASSWORD}" ]; then
   php artisan viro:admin "${ADMIN_EMAIL}" "${ADMIN_PASSWORD}" || true
 fi
 
+# Photos from viroliving.com (once; needs outbound internet)
+php artisan viro:import-viroliving --if-empty || true
+
 php artisan filament:assets >/dev/null 2>&1 || true
 php artisan optimize
 php artisan filament:optimize >/dev/null 2>&1 || true

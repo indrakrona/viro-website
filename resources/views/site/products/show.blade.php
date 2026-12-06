@@ -10,11 +10,16 @@
             <h1 class="hero__title" data-split>{{ $product->name }}</h1>
             @if ($product->tagline)<p class="hero__sub" style="margin-top:1.6rem" data-hero-fade>{{ $product->tagline }}</p>@endif
             <p style="margin-top:2.4rem;display:flex;gap:.6rem;flex-wrap:wrap" data-hero-fade>
+                @if ($product->shop_url)
+                <a class="btn" href="{{ $product->shop_url }}" target="_blank" rel="noopener">{{ __('site.shop_online') }} @include('partials.icon', ['name' => 'arrow-ul'])</a>
+                <a class="btn btn--ghost" href="{{ localized_url('experience/pavilion') }}">{{ __('site.visit_showroom') }}</a>
+                @else
                 <a class="btn" href="{{ localized_url('contact') }}?type=sample">{{ __('site.request_sample') }} @include('partials.icon', ['name' => 'arrow'])</a>
+                @endif
                 @if ($sheet)<a class="btn btn--ghost" href="{{ $sheet->getUrl() }}" target="_blank" rel="noopener">@include('partials.icon', ['name' => 'download']) {{ __('site.download_datasheet') }}</a>@endif
             </p>
         </div>
-        <div class="hero__img"><img src="{{ $product->img('cover', 'hero') ?: ph_img('waldorf-thatch-detail') }}" alt="{{ $product->imgAlt() }}" data-parallax="8" fetchpriority="high"></div>
+        <div class="hero__img"><img src="{{ $product->img('cover', 'hero') ?: ph_img($product->shop_url ? 'noema-play-weave' : 'waldorf-thatch-detail') }}" alt="{{ $product->imgAlt() }}" data-parallax="8" fetchpriority="high"></div>
     </div>
 </section>
 
@@ -62,5 +67,9 @@
 </div></section>
 @endif
 
+@if ($product->shop_url)
+@include('site.blocks.cta', ['d' => ['eyebrow' => $product->name, 'heading' => $locale === 'id' ? 'Belanja di *viroliving.com*' : 'Shop it at *viroliving.com*', 'text' => $locale === 'id' ? 'Lihat desain, warna, dan harga terbaru — atau kunjungi showroom ViroPavilion di PIK 2.' : 'See current designs, colours and prices — or visit the ViroPavilion showroom in PIK 2.', 'primary_label' => __('site.shop_online'), 'primary_url' => $product->shop_url, 'secondary_label' => __('site.visit_showroom'), 'secondary_url' => 'experience/pavilion'], 'i' => 'cta'])
+@else
 @include('site.blocks.cta', ['d' => ['eyebrow' => $product->name, 'heading' => $locale === 'id' ? 'Minta *sampel.*' : 'Request a *sample.*', 'text' => $locale === 'id' ? 'Rasakan tekstur dan warnanya sebelum menentukan.' : 'Feel the texture and colour before you specify.', 'primary_label' => __('site.request_sample'), 'primary_url' => 'contact?type=sample', 'secondary_label' => __('site.start_project'), 'secondary_url' => 'contact?type=project'], 'i' => 'cta'])
+@endif
 @endsection

@@ -39,6 +39,7 @@ class ContentSeeder extends Seeder
         $this->venues($brands);
         $this->faqs($brands);
         $this->posts($brands);
+        \App\Support\ViroLivingContent::apply();
         $this->pages();
         $this->menus();
         $this->seo();

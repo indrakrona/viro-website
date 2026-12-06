@@ -8,7 +8,7 @@
         <div>
             @if (! empty($d['text']))<p class="lead">{{ $d['text'] }}</p>@endif
             <div class="cta__actions" style="margin-top:2rem">
-                @if (! empty($d['primary_label']))<a class="btn btn--light" href="{{ href($d['primary_url'] ?? 'contact') }}">{{ $d['primary_label'] }} @include('partials.icon', ['name' => 'arrow'])</a>@endif
+                @if (! empty($d['primary_label']))<a class="btn btn--light" href="{{ href($d['primary_url'] ?? 'contact') }}" @if(str_starts_with((string) ($d['primary_url'] ?? ''), 'http')) target="_blank" rel="noopener" @endif>{{ $d['primary_label'] }} @include('partials.icon', ['name' => 'arrow'])</a>@endif
                 @if (! empty($d['secondary_label']))<a class="btn btn--ghost" href="{{ href($d['secondary_url'] ?? '') }}">{{ $d['secondary_label'] }}</a>@endif
             </div>
         </div>

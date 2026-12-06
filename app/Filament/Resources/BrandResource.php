@@ -62,7 +62,18 @@ class BrandResource extends Resource
                     Forms\Components\TextInput::make('video_url')->label('Film URL (YouTube / Vimeo)'),
                 ]),
                 Forms\Components\Tabs\Tab::make('Extra sections')->icon('heroicon-o-rectangle-stack')->schema([BlockBuilder::make('blocks')]),
+                Forms\Components\Tabs\Tab::make('Call to action')->icon('heroicon-o-cursor-arrow-rays')->schema([
+                    Forms\Components\Placeholder::make('cta_help')->hiddenLabel()->content('Buttons in the brand hero and the closing section. Leave empty to use “Start a project / Request a sample”. Use a full URL (e.g. https://viroliving.com/) to send visitors to another site.'),
+                    Forms\Components\TextInput::make('cta_heading')->label('Closing heading')->helperText('*Accent* supported.'),
+                    Forms\Components\Textarea::make('cta_text')->label('Closing text')->rows(2),
+                    Forms\Components\Grid::make(2)->schema([
+                        Forms\Components\TextInput::make('cta_label')->label('Primary button'), Forms\Components\TextInput::make('cta_url')->label('Primary link'),
+                        Forms\Components\TextInput::make('cta2_label')->label('Secondary button'), Forms\Components\TextInput::make('cta2_url')->label('Secondary link'),
+                    ]),
+                    Forms\Components\TextInput::make('products_heading')->label('Products section heading'),
+                ]),
                 Forms\Components\Tabs\Tab::make('Channels')->icon('heroicon-o-share')->schema([
+                    Forms\Components\TextInput::make('shop_url')->label('Online shop URL')->url()->helperText('Shows a “Shop” button on the brand page.'),
                     Forms\Components\TextInput::make('website_url')->url(),
                     Forms\Components\Repeater::make('social')->schema([Forms\Components\TextInput::make('label'), Forms\Components\TextInput::make('url')->url()])->columns(2),
                     Forms\Components\Grid::make(2)->schema([Forms\Components\TextInput::make('sort')->numeric()->default(0), Forms\Components\Toggle::make('is_active')->default(true)->inline(false)]),
