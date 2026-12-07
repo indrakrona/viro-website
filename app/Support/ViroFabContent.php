@@ -118,10 +118,10 @@ class ViroFabContent
             return;
         }
         $b = Brand::where('slug', 'virofab')->first();
-        if ($b && ! $b->getFirstMedia('cover')?->getCustomProperty('virofab')) {
+        if ($b && $b->getFirstMedia('cover')?->getCustomProperty('virofab') !== 2) {
             self::attach($b, 'cover', ['night-canopy']);
-            $b->getFirstMedia('cover')?->setCustomProperty('virofab', true)->save();
-            self::attach($b, 'gallery', ['day-exterior', 'night-arrival', 'pantry', 'bedroom', 'canopy-window', 'deck', 'canopy-tall', 'coffee-bar', 'canopy-detail', 'night-lounge', 'woven-wall', 'canopy-sky']);
+            $b->getFirstMedia('cover')?->setCustomProperty('virofab', 2)->save();
+            $b->clearMediaCollection('gallery'); // the photo story lives in the page blocks (gallery block after TenuNYamaN)
         }
         $covers = ['virofab-virocroft' => 'day-exterior', 'virofab-viroalta' => 'canopy-window', 'virofab-virolux' => 'night-canopy'];
         foreach ($covers as $slug => $key) {
@@ -350,6 +350,11 @@ class ViroFabContent
                     : '<p>TenuNYamaN is the first ViroFab building: a Virocroft bungalow of around 200 m² designed with Grain & Green, wrapped by a woven canopy around its upper floor.</p><p>After its launch at ARCH:ID 2026, the unit was rebuilt for Jia Curated 2026 at Pengembak Beach, Sanur, 13–17 August, under the theme Nature Weave. Panels, walls and woven elements arrived from the factory; assembly was done in just over a week.</p>',
                 'cta_label' => $l === 'id' ? 'Lihat proyeknya' : 'See the project',
                 'cta_url' => $proj,
+            ]],
+            ['type' => 'gallery', 'data' => [
+                'eyebrow' => $l === 'id' ? 'Di dalam TenuNYamaN' : 'Inside TenuNYamaN',
+                'heading' => $l === 'id' ? 'Siang dan malam di *Pantai Pengembak.*' : 'Day and night on *Pengembak Beach.*',
+                'images' => array_values(array_filter(array_map(fn ($k) => self::photo($k), ['night-arrival', 'pantry', 'bedroom', 'canopy-window', 'deck', 'coffee-bar', 'canopy-tall', 'woven-wall', 'night-lounge']))),
             ]],
             ['type' => 'timeline', 'data' => [
                 'eyebrow' => $l === 'id' ? 'Cara kerjanya' : 'How it comes together',

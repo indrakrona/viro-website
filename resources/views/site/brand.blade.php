@@ -26,7 +26,7 @@
         @if ($brand->cta_label)
         <p data-hero-fade style="margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap">
             <a class="btn btn--light" href="{{ href($brand->cta_url) }}" @if(str_starts_with((string) $brand->cta_url, 'http')) target="_blank" rel="noopener" @endif>{{ $brand->cta_label }} @include('partials.icon', ['name' => str_starts_with((string) $brand->cta_url, 'http') ? 'arrow-ul' : 'arrow'])</a>
-            @if ($brand->cta2_label)<a class="btn btn--ghost" href="{{ href($brand->cta2_url) }}">{{ $brand->cta2_label }}</a>@endif
+            @if ($brand->cta2_label)<a class="btn btn--ghost" href="{{ href($brand->cta2_url) }}" @if(str_starts_with((string) $brand->cta2_url, 'http')) target="_blank" rel="noopener" @endif>{{ $brand->cta2_label }}</a>@endif
         </p>
         @endif
     </div>
