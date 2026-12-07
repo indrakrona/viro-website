@@ -13,7 +13,9 @@ return new class extends Migration
         if (! $p) {
             return;
         }
-        $p->update(['is_featured' => true, 'sort' => -1]);
+        // sort is unsigned: move the other projects down one place and put TenuNYamaN at 0
+        Project::where('id', '!=', $p->id)->increment('sort');
+        $p->update(['is_featured' => true, 'sort' => 0]);
 
         // If the home block lists projects by hand, put TenuNYamaN first there too
         if ($home = Page::where('slug', 'home')->first()) {
