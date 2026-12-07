@@ -68,7 +68,7 @@
 <section class="section section--cream">
     <div class="wrap">
         <div class="grid-12" style="margin-bottom:clamp(40px,5vw,72px)">
-            <div style="grid-column:span 6"><p class="eyebrow">{{ $locale === 'id' ? 'Material' : 'Materials' }}</p><h2 class="h2" style="margin-top:1rem;color:var(--deep)" data-split>{!! $brand->products_heading ? acc($brand->products_heading) : ($locale === 'id' ? 'Dirancang untuk <em class="acc">tropis.</em>' : 'Engineered for the <em class="acc">tropics.</em>') !!}</h2></div>
+            <div style="grid-column:span 6"><p class="eyebrow">{{ ['virofab' => $locale === 'id' ? 'Lini produk' : 'Product lines', 'viroliving' => $locale === 'id' ? 'Koleksi' : 'Collections'][$brand->slug] ?? ($locale === 'id' ? 'Material' : 'Materials') }}</p><h2 class="h2" style="margin-top:1rem;color:var(--deep)" data-split>{!! $brand->products_heading ? acc($brand->products_heading) : ($locale === 'id' ? 'Dirancang untuk <em class="acc">tropis.</em>' : 'Engineered for the <em class="acc">tropics.</em>') !!}</h2></div>
             @if ($brand->shop_url)
             <div style="grid-column:8/span 5;align-self:end;display:flex;flex-direction:column;gap:1rem;align-items:flex-start">
                 <a class="btn" href="{{ $brand->shop_url }}" target="_blank" rel="noopener">{{ $brand->cta_label ?: __('site.shop_online') }} @include('partials.icon', ['name' => 'arrow-ul'])</a>

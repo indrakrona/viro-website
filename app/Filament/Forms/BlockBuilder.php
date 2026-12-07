@@ -75,6 +75,7 @@ class BlockBuilder
                     TextInput::make('video_url')->label('YouTube / Vimeo / MP4 URL'), AssetPicker::make('file', 'Or a video from the Media Library'), AssetPicker::make('poster', 'Poster image'),
                 ]),
                 Block::make('quote')->label('Quote')->icon('heroicon-o-chat-bubble-left-right')->schema([Textarea::make('quote')->required()->rows(3), Grid::make(3)->schema([TextInput::make('author'), TextInput::make('role'), Select::make('theme')->options(['cream' => 'Cream', 'dark' => 'Brown'])->default('cream')])]),
+                Block::make('pillars')->label('Pillars / qualities grid')->icon('heroicon-o-squares-2x2')->schema([Grid::make(2)->schema([$eyebrow(), Select::make('theme')->options(['paper' => 'Paper', 'cream' => 'Cream'])->default('paper')]), $heading(), Repeater::make('items')->schema([TextInput::make('title')->required(), Textarea::make('text')->rows(2)])->columns(2)->collapsible()->maxItems(9)]),
                 Block::make('timeline')->label('Timeline')->icon('heroicon-o-clock')->schema([$eyebrow(), $heading(), Repeater::make('items')->schema([TextInput::make('year'), TextInput::make('title'), Textarea::make('text')->rows(2)])->columns(3)->collapsible()]),
                 Block::make('weave')->label('Weave band (supergraphic)')->icon('heroicon-o-sparkles')->schema([
                     Grid::make(4)->schema([

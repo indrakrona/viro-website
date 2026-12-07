@@ -21,6 +21,9 @@ fi
 # Photos from viroliving.com (once; needs outbound internet)
 php artisan viro:import-viroliving --if-empty || true
 
+# Jia Curated 2026 photos for the ViroFab page (Google Drive; needs outbound internet)
+php artisan viro:import-virofab --if-empty || true
+
 php artisan filament:assets >/dev/null 2>&1 || true
 php artisan optimize
 php artisan filament:optimize >/dev/null 2>&1 || true
