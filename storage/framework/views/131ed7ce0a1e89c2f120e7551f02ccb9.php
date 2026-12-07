@@ -1,0 +1,2 @@
+<?php echo $__env->make('site.shop.partials.trust', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+<?php /**PATH /home/claude/viroliving-website/resources/views/site/blocks/trust.blade.php ENDPATH**/ ?>

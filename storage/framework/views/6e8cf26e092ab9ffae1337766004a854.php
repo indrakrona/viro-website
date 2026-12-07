@@ -1,0 +1,1 @@
+<?php echo app('Illuminate\Foundation\Vite')('resources/css/admin.css'); ?><?php /**PATH /home/claude/viroliving-website/storage/framework/views/d660f51b2a98ce0c7506e4ca0c57bf3e.blade.php ENDPATH**/ ?>

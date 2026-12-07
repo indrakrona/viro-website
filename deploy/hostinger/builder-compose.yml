@@ -1,0 +1,10 @@
+# One-shot builder: builds the ViroLiving staging image on the VPS from GitHub.
+# Re-run this project (Docker Manager → viroliving-builder → Update), then update viroliving-staging, to deploy new code.
+# Until indrakrona/viroliving-website exists, the code lives on the `viroliving` branch of indrakrona/viro-website.
+services:
+  build:
+    image: docker:27-cli
+    restart: "no"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    entrypoint: ["sh", "-c", "docker build -t viroliving-web:main https://github.com/indrakrona/viro-website.git#viroliving && echo VIROLIVING-BUILD-OK || echo VIROLIVING-BUILD-FAILED"]

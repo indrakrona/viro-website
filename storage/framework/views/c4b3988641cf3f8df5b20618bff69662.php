@@ -1,0 +1,3 @@
+<?php $free = \App\Support\Shop\Shipping::freeThreshold(); $left = max(0, $free - $subtotal); ?>
+<div class="free-bar"><?php echo e($left > 0 ? __('shop.free_left', ['amount' => rupiah($left)]) : __('shop.free_ok')); ?><i><b style="width:<?php echo e(min(100, round($subtotal / max(1, $free) * 100))); ?>%"></b></i></div>
+<?php /**PATH /home/claude/viroliving-website/resources/views/site/shop/partials/freebar.blade.php ENDPATH**/ ?>
