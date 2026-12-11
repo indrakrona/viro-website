@@ -19,7 +19,7 @@ class SiteController extends Controller
     {
         $page = Page::published()->where('slug', 'home')->first();
         $this->seo->for($page)->set(['title' => null]);
-        return view('site.page', ['page' => $page, 'isHome' => true, 'hero' => ($page?->localBlocks()[0]['type'] ?? null) === 'hero']);
+        return view('site.page', ['page' => $page, 'isHome' => true, 'hero' => (($b = ($page?->localBlocks()[0] ?? [])) && ($b['type'] ?? null) === 'hero' && (($b['data']['layout'] ?? 'full') !== 'split'))]);
     }
 
     public function resolve(string $slug)
@@ -32,7 +32,7 @@ class SiteController extends Controller
             return redirect(localized_url(''), 301);
         }
         $this->seo->for($page)->crumb($page->seo->breadcrumb_title ?: $page->title, $page->url());
-        return view('site.page', ['page' => $page, 'isHome' => false, 'hero' => ($page->localBlocks()[0]['type'] ?? null) === 'hero']);
+        return view('site.page', ['page' => $page, 'isHome' => false, 'hero' => (($b = ($page->localBlocks()[0] ?? [])) && ($b['type'] ?? null) === 'hero' && (($b['data']['layout'] ?? 'full') !== 'split'))]);
     }
 
     protected function brand(Brand $brand)

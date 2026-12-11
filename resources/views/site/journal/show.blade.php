@@ -7,7 +7,7 @@
     <div class="wrap" style="max-width:1200px">
         @include('partials.crumbs')
         <div class="card__meta" data-hero-fade>@if($post->category)<span>{{ $post->category->name }}</span>@endif<time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->translatedFormat('j F Y') }}</time><span>{{ __('site.reading_time', ['n' => $post->reading_minutes ?: 1]) }}</span></div>
-        <h1 class="h1" style="font-size:clamp(2.6rem,1.4rem + 4.6vw,6.6rem);max-width:20ch;margin-top:1rem" data-split>{{ $post->title }}</h1>
+        <h1 class="h1" style="font-size:clamp(2rem,1.3rem + 2.6vw,3.8rem);max-width:20ch;margin-top:1rem" data-split>{{ $post->title }}</h1>
         @if ($post->excerpt)<p class="lead" data-hero-fade>{{ $post->excerpt }}</p>@endif
     </div>
 </header>
